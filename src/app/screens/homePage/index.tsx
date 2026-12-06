@@ -58,10 +58,10 @@ export default function HomePage({ onAdd }: HomePageProps) {
   return (
     <div className="homepage">
       <PopularWatches onAdd={onAdd} />
-      <AboutUs />
+      <TopCollectors />
       <NewArrivals onAdd={onAdd} />
       <HowItWorks />
-      <TopCollectors />
+      <AboutUs />
       <FaqSection />
       <CtaBanner />
     </div>
