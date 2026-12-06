@@ -47,9 +47,10 @@ export default function WatchCard({ watch, index, badge, onAdd }: WatchCardProps
           <FavoriteBorderIcon fontSize="small" />
         </span>
         {index !== undefined && <span className="num">{String(index + 1).padStart(2, "0")}.</span>}
+        {/* Same as Burak: hovering the photo shows a basket button */}
         {onAdd && !soldOut && (
-          <button className="quick-add" onClick={addToBasket}>
-            Add to basket +
+          <button className="shop-btn" onClick={addToBasket} aria-label="Add to basket" title="Add to basket">
+            <img src="/icons/shopping-cart.svg" alt="" />
           </button>
         )}
       </div>

@@ -73,32 +73,44 @@
   font-weight: 600;
 }
 
-.aw-watch-card .quick-add {
+/* Basket button in the middle of the photo, visible on hover (Burak's shop-btn) */
+.aw-watch-card .shop-btn {
   position: absolute;
-  left: 14px;
-  bottom: 12px;
-  height: 32px;
-  padding: 0 12px;
+  top: 50%;
+  left: 50%;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 64px;
+  height: 46px;
   border: none;
-  border-radius: 3px;
-  background: var(--aw-ink);
-  color: var(--aw-white);
-  font-family: var(--aw-sans);
-  font-size: 12px;
-  font-weight: 500;
+  border-radius: 23px;
+  background: rgba(20, 20, 20, 0.78);
   cursor: pointer;
   opacity: 0;
-  transform: translateY(6px);
-  transition: opacity 0.2s, transform 0.2s;
+  transform: translate(-50%, -50%);
+  transition: opacity 0.3s ease, background 0.2s ease;
 }
 
-.aw-watch-card:hover .quick-add {
+.aw-watch-card .shop-btn img {
+  width: 22px;
+  height: 22px;
+}
+
+.aw-watch-card .photo:hover .shop-btn {
   opacity: 1;
-  transform: translateY(0);
 }
 
-.aw-watch-card .quick-add:hover {
+.aw-watch-card .shop-btn:hover {
   background: var(--aw-accent);
+}
+
+/* Phones have no hover: keep the button visible there */
+@media (hover: none) {
+  .aw-watch-card .shop-btn {
+    opacity: 1;
+  }
 }
 
 .aw-watch-card .meta {
