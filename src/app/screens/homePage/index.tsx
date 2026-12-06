@@ -1,164 +1,69 @@
 import React, { useEffect } from "react";
-import Statistics from "./Statistics";
-import PopularDishes from "./PopularDishes";
-import NewDishes from "./NewDishes";
-import Advertisement from "./Advertisement";
-import ActiveUsers from "./ActiveUser";
-import Events from "./Events";
-import BrandShowcase from "./BrandShowcase";
-import { useDispatch, useSelector } from "react-redux";
+import { useDispatch } from "react-redux";
 import { Dispatch } from "@reduxjs/toolkit";
-import { setNewDishes, setPopularDishes, setTopUsers } from "./slice";
+import PopularWatches from "./PopularWatches";
+import AboutUs from "./AboutUs";
+import NewArrivals from "./NewArrivals";
+import HowItWorks from "./HowItWorks";
+import TopCollectors from "./TopCollectors";
+import FaqSection from "./FaqSection";
+import CtaBanner from "./CtaBanner";
+import { setNewWatches, setPopularWatches, setTopUsers } from "./slice";
 import { Product } from "../../../lib/types/product";
-import  ProductService  from "../../services/ProductService"
-import MemberService from "../../services/MemeberService";
 import { Member } from "../../../lib/types/member";
-
-
-import { ProductCollection } from "../../../lib/enums/product.enum";
+import { CartItem } from "../../../lib/types/search";
+import ProductService from "../../services/ProductService";
+import MemberService from "../../services/MemberService";
 import "../../../css/home.css";
 
-// REDUX SLICE & SELCTOR
+/** REDUX SLICE & SELECTOR **/
 const actionDispatch = (dispatch: Dispatch) => ({
-  setPopularDishes: (data: Product[]) => dispatch(setPopularDishes(data)),
-  setNewDishes: (data: Product[]) => dispatch(setNewDishes(data)),
+  setPopularWatches: (data: Product[]) => dispatch(setPopularWatches(data)),
+  setNewWatches: (data: Product[]) => dispatch(setNewWatches(data)),
   setTopUsers: (data: Member[]) => dispatch(setTopUsers(data)),
 });
 
-export default function HomePage() {
-  const { setPopularDishes, setNewDishes, setTopUsers } =
-    actionDispatch(useDispatch());
+interface HomePageProps {
+  onAdd: (item: CartItem) => void;
+}
 
-  useEffect(() => { // life cycle hosil qilish un  yani 3 hil  
-    const product = new ProductService();  // ins obj
+export default function HomePage({ onAdd }: HomePageProps) {
+  const { setPopularWatches, setNewWatches, setTopUsers } = actionDispatch(useDispatch());
 
-    // POPULAR DISHES
-    product // obj 
-      .getProducts({ // key va val meth  1
-        page: 1 ,
-        limit: 4,
-        order: "productViews",
-        productCollection: ProductCollection.DISH,
-      })
-      .then((data) => {
-        setPopularDishes(data); 
-      })
-      .catch((err) => console.log(err));
+  // componentDidMount: load everything the home page shows
+  useEffect(() => {
+    const product = new ProductService();
 
-      console.log(process.env.REACT_APP_API_URL);
-
-    // NEW DISHES
+    // CUSTOMER FAVORITES = most viewed
     product
-      .getProducts({
-        page: 1,
-        limit: 4,
-        order: "createdAt",
-      })
-      .then((data) => {
-        setNewDishes(data);
-      })
+      .getProducts({ page: 1, limit: 3, order: "productViews" })
+      .then((data) => setPopularWatches(data))
       .catch((err) => console.log(err));
 
-    // TOP USERS
+    // NEW ARRIVALS = newest
+    product
+      .getProducts({ page: 1, limit: 4, order: "createdAt" })
+      .then((data) => setNewWatches(data))
+      .catch((err) => console.log(err));
+
+    // TOP COLLECTORS = members with the most points
     const member = new MemberService();
     member
       .getTopUsers()
-      .then((data) => {
-        setTopUsers(data);
-      })
+      .then((data) => setTopUsers(data))
       .catch((err) => console.log(err));
-  }, []); // [] array dependency mantiq bu DidUpdate
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   return (
-    <div className={"homepage"}>
-      <Statistics />
-      <PopularDishes />
-      <NewDishes />
-      <Advertisement />
-      <BrandShowcase />
-      <ActiveUsers />
-      <Events />
-    </div> 
-  )
+    <div className="homepage">
+      <PopularWatches onAdd={onAdd} />
+      <AboutUs />
+      <NewArrivals onAdd={onAdd} />
+      <HowItWorks />
+      <TopCollectors />
+      <FaqSection />
+      <CtaBanner />
+    </div>
+  );
 }
-
-
-
-
-
-
-
-
-
-
-
-// import React, { useEffect } from "react";
-// import Statistics from "./Statistics";
-// import PopularDishes from "./PopularDishes";
-// import NewDishes from "./NewDishes";
-// import Advertisement from "./Advertisement";
-// import ActiveUsers from "./ActiveUser";
-// import Events from "./Events";
-// import { useDispatch } from "react-redux";
-// import { Dispatch } from "@reduxjs/toolkit";
-// import { setNewDishes, setPopularDishes, setTopUsers } from "./slice";
-// import { Product } from "../../../lib/types/product";
-// import  ProductService  from "../../services/ProductService";
-// import { ProductCollection } from "../../../lib/enums/product.enum";
-// import { Member } from "../../../lib/types/memeber"
-// import MemberService from "../../services/MemeberService";
-// import "../../../css/home.css";
-
-// /**  REDUX SLICE &  SELECTOR **/
-// const actionDispatch = (dispatch: Dispatch ) => ({
-//   setPopularDishes: (data: Product[]) => dispatch(setPopularDishes(data)),
-//   setNewDishes: (data: Product[]) => dispatch(setNewDishes(data)),
-//   setTopUsers: (data: Member[]) => dispatch(setTopUsers(data))
-// });
-
-// export  default function HomePage() {
-//   const { setPopularDishes,  setNewDishes, setTopUsers } =  actionDispatch(useDispatch());
-   
-// //Select: Store =>  Data.
-
-// useEffect(() => {
-//   //Backedn server data fetch => Data
-//   const product = new ProductService();
-//   product
-//   .getProducts({
-//     page: 1,
-//     limit: 4,
-//     order: "productViews",
-//     productCollection: ProductCollection.DISH,
-//   })
-//   .then((data) => {
-//     setPopularDishes(data);
-//   })
-//   .catch((err) =>console.log(err));
-// //FRESH MENU
-//     product
-//   .getProducts({
-//     page: 1,
-//     limit: 4,
-//     order: "createdAt",
-//   /**productCollection: ProductCollection.DISH,**/ 
-//   })
-//   .then((data) =>  setNewDishes(data))
-//   .catch((err) => console.log(err));
-
-//    const member = new MemberService();
-//    member.getTopUsers()
-//    .then((data) =>  setTopUsers(data)
-//    .catch((err) => console.log(err));
-//   }, []);
-//   return ( 
-//     <div className={"homepage"}>
-//     <Statistics/>
-//     <PopularDishes/>
-//     <NewDishes/>
-//     <Advertisement/>
-//     <ActiveUsers/>
-//     <Events/>
-//     </div>
-//   );
-// } 
