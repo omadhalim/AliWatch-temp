@@ -9,8 +9,10 @@
   --aw-line: #e6e3dc;
   --aw-muted: #77736b;
   --aw-muted-light: rgba(255, 255, 255, 0.62);
-  --aw-accent: #f27a1a;
-  --aw-accent-dark: #d9650b;
+  /* Champagne gold: the one accent, as on classic watch houses' sites */
+  --aw-accent: #b08d57;
+  --aw-accent-dark: #8f6f3e;
+  --aw-accent-soft: #f3ede2;
   --aw-danger: #c4372b;
   --aw-ok: #2f8f5b;
   --aw-radius: 4px;

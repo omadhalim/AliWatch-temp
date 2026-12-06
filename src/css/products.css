@@ -265,7 +265,7 @@
 .aw-detail-info .save {
   padding: 4px 10px;
   border-radius: 3px;
-  background: #fff1e5;
+  background: var(--aw-accent-soft);
   color: var(--aw-accent-dark);
   font-size: 12px;
   font-weight: 600;

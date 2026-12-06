@@ -19,7 +19,7 @@ const light = {
     },
     secondary: {
       contrastText: "#ffffff",
-      main: "#f27a1a",
+      main: "#b08d57",
     },
     text: {
       primary: "#141414",
