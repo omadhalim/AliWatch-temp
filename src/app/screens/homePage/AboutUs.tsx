@@ -29,7 +29,7 @@ export default function AboutUs() {
 
         <div className="aw-about-row">
           <div className="aw-about-photo">
-            <img loading="lazy" src="/img/aw/watchmaker.jpg" alt="Our watchmaker at his bench" />
+            <img loading="lazy" src="/img/aw/watchmaker.jpg" alt="Our watchmaker repairing a watch movement" />
           </div>
 
           <div className="aw-about-text">
