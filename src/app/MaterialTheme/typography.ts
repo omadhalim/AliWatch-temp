@@ -1,4 +1,5 @@
 export default {
+  fontFamily: '"Inter Tight", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif',
   h1: {
     fontWeight: 500,
     fontSize: 35,

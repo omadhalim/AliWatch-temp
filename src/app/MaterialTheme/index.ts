@@ -11,20 +11,20 @@ const light = {
   palette: {
     type: "light",
     background: {
-      default: "#f7f0e6",
+      default: "#ffffff",
       paper: common.white,
     },
     primary: {
-      contrastText: "#f3e7d5",
-      main: "#7a1717",
+      contrastText: "#ffffff",
+      main: "#141414",
     },
     secondary: {
-      contrastText: "#2a0b0b",
-      main: "#c9a46a",
+      contrastText: "#ffffff",
+      main: "#f27a1a",
     },
     text: {
-      primary: "#343434",
-      secondary: "#d7b586",
+      primary: "#141414",
+      secondary: "#77736b",
       dark: common.black,
     },
   },
@@ -39,7 +39,7 @@ const light = {
     MuiCssBaseline: {
       styleOverrides: {
         html: { height: "100%" },
-        body: { background: "#f4f6f8", height: "100%", minHeight: "100%" },
+        body: { background: "#ffffff", height: "100%", minHeight: "100%" },
       },
     },
   },

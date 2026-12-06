@@ -1,94 +1,66 @@
-.foot-desc-txt {
-  margin-top: 22px;
-  font-family: "Poppins";
-  font-style: normal;
-  font-weight: 400;
-  font-size: 16px;
-  line-height: 34px;
-  color: #e3c08d;
+.aw-footer {
+  margin-top: auto;
+  padding: 72px 0 28px;
+  background: var(--aw-black);
+  color: rgba(255, 255, 255, 0.72);
+  font-size: 14px;
 }
 
-.sns-context {
-  margin-top: 17px;
-  width: 137px;
+.aw-footer-grid {
+  display: grid;
+  grid-template-columns: 1.6fr 1fr 1fr 1.2fr;
+  gap: 40px;
+}
+
+.aw-footer .about {
+  max-width: 320px;
+  margin: 18px 0 22px;
+  line-height: 1.6;
+}
+
+.aw-footer .socials {
   display: flex;
-  flex-direction: row;
-  justify-content: space-between;
+  gap: 14px;
 }
 
-.foot-category-title {
-  width: 106px;
-  font-family: "Poppins";
-  font-style: normal;
+.aw-footer .socials img {
+  width: 20px;
+  height: 20px;
+  opacity: 0.75;
+  filter: invert(1);
+}
+
+.aw-footer h4 {
+  margin: 4px 0 16px;
+  color: var(--aw-white);
+  font-size: 13px;
   font-weight: 600;
-  font-size: 24px;
-  line-height: 34px;
-  color: #c5c8c9;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
 }
 
-.foot-category-link {
-  margin-top: 20px;
-  height: 170px;
+.aw-footer-grid > div {
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
-  height: 170px;
-  font-family: "Poppins";
-  font-style: normal;
-  font-weight: 400;
-  font-size: 16px;
-  line-height: 34px;
+  gap: 10px;
 }
 
-.foot-category-link a {
-  color: #e3c08d;
-  text-decoration: none;
-  cursor: pointer;
+.aw-footer-grid a:hover {
+  color: var(--aw-accent);
 }
 
-.find-us {
+.aw-footer-bottom {
   display: flex;
-  flex-direction: row;
+  justify-content: space-between;
+  margin-top: 56px;
+  padding-top: 22px;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  color: rgba(255, 255, 255, 0.45);
+  font-size: 13px;
 }
 
-.find-us span {
-  font-family: "Poppins";
-  font-style: normal;
-  font-weight: 700;
-  font-size: 18px;
-  line-height: 34px;
-  color: #c5c8c9;
-}
-
-.find-us div {
-  margin-left: 10px;
-  font-family: "Poppins";
-  font-style: normal;
-  font-weight: 400;
-  font-size: 16px;
-  line-height: 34px;
-  color: #e3c08d;
-}
-
-.copyright-txt {
-  margin-top: 17px;
-  font-family: "Poppins";
-  font-style: normal;
-  font-weight: 400;
-  font-size: 16px;
-  line-height: 34px;
-  color: #e3c08d;
-}
-
-.foot-category-title:after {
-  display: block;
-  content: "";
-  border-bottom: solid 2px #d7b686;
-  transform: scaleX(0);
-  transition: transform 250ms ease-in-out;
-  transform-origin: 0% 50%;
-}
-
-.foot-category-title:hover:after {
-  transform: scaleX(1);
+@media (max-width: 900px) {
+  .aw-footer-grid {
+    grid-template-columns: 1fr 1fr;
+  }
 }

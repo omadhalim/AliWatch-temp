@@ -1,40 +1,10 @@
 import React, { useState } from "react";
-import { makeStyles } from "@material-ui/core/styles";
-import Modal from "@material-ui/core/Modal";
-import Backdrop from "@material-ui/core/Backdrop";
-import Fade from "@material-ui/core/Fade";
-import { Fab, Stack, TextField } from "@mui/material";
-import styled from "styled-components";
-import LoginIcon from "@mui/icons-material/Login";
-import { isFulfilled } from "@reduxjs/toolkit";
+import { Modal, Fade, Backdrop } from "@mui/material";
 import { Messages } from "../../../lib/config";
-import { LoginInput, Member, MemberInput } from "../../../lib/types/member";
-import MemberService from "../../services/MemeberService";
-import { sweetErrorHandling } from "../../../lib/sweetAlert";
+import { LoginInput, MemberInput } from "../../../lib/types/member";
+import MemberService from "../../services/MemberService";
+import { sweetErrorHandling, sweetTopSmallSuccessAlert } from "../../../lib/sweetAlert";
 import { useGlobals } from "../../hooks/useGlobal";
-
-const useStyles = makeStyles((theme) => ({
-  modal: {
-    display: "flex",
-    alignItems: "center",
-    justifyContent: "center",
-  },
-  paper: {
-    backgroundColor: theme.palette.background.paper,
-    border: "2px solid #000",
-    boxShadow: theme.shadows[5],
-    padding: theme.spacing(2, 2, 2),
-  },
-}));
-
-const ModalImg = styled.img`
-  width: 62%;
-  height: 100%;
-  border-radius: 10px;
-  background: #000;
-  margin-top: 9px;
-  margin-left: 10px;
-`;
 
 interface AuthenticationModalProps {
   signupOpen: boolean;
@@ -45,201 +15,132 @@ interface AuthenticationModalProps {
 
 export default function AuthenticationModal(props: AuthenticationModalProps) {
   const { signupOpen, loginOpen, handleSignupClose, handleLoginClose } = props;
-  const classes = useStyles();
   const [memberNick, setMemberNick] = useState<string>("");
-  const [memberPhone, setMembePhone] = useState<string>("");
-  const [membePassword, setMembePassword] = useState<string>("");
+  const [memberPhone, setMemberPhone] = useState<string>("");
+  const [memberPassword, setMemberPassword] = useState<string>("");
   const { setAuthMember } = useGlobals();
 
-  /** HEADERS **/
+  /** HANDLERS **/
+  const resetForm = () => {
+    setMemberNick("");
+    setMemberPhone("");
+    setMemberPassword("");
+  };
 
-  const handleUsername = (e: T) => { 
-    console.log(e.target.value); 
-    setMemberNick(e.target.value); 
-  }; 
-  const handlePhone = (e: T) => {   
-    console.log(e.target.value);  
-    setMembePhone(e.target.value); 
-  }; 
-  const handlePassword = (e: T) => { 
-    console.log(e.target.value); 
-    setMembePassword(e.target.value); 
-  }; 
+  const handleSignupRequest = async () => {
+    try {
+      const isFulfilled = memberNick !== "" && memberPhone !== "" && memberPassword !== "";
+      if (!isFulfilled) throw new Error(Messages.error3);
 
-  const handlePasswordKeyDown = (e: T) => { 
-    if (e.key === "Enter" && signupOpen) { 
-      handelSignupRequest(); 
-    } else if (e.key === "Enter" && loginOpen) { 
-      handelLoginRequest().then(); // 🔥 SHU YO‘Q EDI 
-    } 
-  }; 
- 
-  const handelSignupRequest = async () => { 
-    try { 
-      const isFulfill = 
-        memberNick !== "" && memberPhone !== "" && membePassword !== ""; 
-      if (!isFulfill) throw new Error(Messages.error3); 
-  
-      const signupInput: MemberInput = { 
-        memberNick: memberNick, 
-        memberPhone: memberPhone, 
-        memberPassword: membePassword, 
-      }; 
- 
-      const member = new MemberService(); 
-      const result = await member.signup(signupInput); 
- 
-      // Saving Authenticated user 
-      setAuthMember(result); 
-      handleSignupClose(); 
-    } catch (err) { 
-      console.log(err); 
-      handleSignupClose(); 
-      sweetErrorHandling(err).then(); 
-    } 
-  }; 
- 
-  const handelLoginRequest = async () => { 
-    try { 
-      const isFulfill = memberNick !== "" && membePassword !== ""; 
-      if (!isFulfill) throw new Error(Messages.error3); 
- 
-      const loginInput: LoginInput = { 
-        memberNick: memberNick, 
-        memberPassword: membePassword, 
-      }; 
- 
-      const member = new MemberService(); 
-      const result = await member.login(loginInput); 
- 
-      //Saving Authenticated user 
-      setAuthMember(result); 
-      handleLoginClose();  
-    } catch (err) { 
-      console.log(err); 
-      handleLoginClose();  
-      sweetErrorHandling(err).then();  
-    } 
-  }; 
- 
-  return ( 
-    <div> 
-      <Modal  
-        aria-labelledby="transition-modal-title"  
-        aria-describedby="transition-modal-description"  
-        className={classes.modal}  
-        open={signupOpen}  
-        onClose={handleSignupClose}  
-        closeAfterTransition  
-        BackdropComponent={Backdrop}   
-        BackdropProps={{  
-          timeout: 500,  
-        }}  
-      >  
-        <Fade in={signupOpen}> 
-          <Stack 
-            className={classes.paper} 
-            direction={"row"} 
-            sx={{ width: "800px" }} 
-          > 
-            <ModalImg src={"/img/auth.webp"} alt="camera" /> 
-            <Stack sx={{ marginLeft: "69px", alignItems: "center" }}> 
-              <h2>Signup Form</h2> 
-              <TextField 
-                sx={{ marginTop: "7px" }}  
-                id="outlined-basic"  
-                label="username"  
-                variant="outlined"  
-                onChange={handleUsername}  
-              />  
-              <TextField  
-                sx={{ my: "17px" }}  
-                id="outlined-basic"  
-                label="phone number"   
-                variant="outlined"  
-                onChange={handlePhone}  
-              />  
-              <TextField  
-                id="outlined-basic"  
-                label="password"  
-                variant="outlined"  
-                onChange={handlePassword}  
-                onKeyDown={handlePasswordKeyDown}  
-              />  
-              <Fab  
-                sx={{ marginTop: "30px", width: "120px" }}  
-                variant="extended"  
-                color="primary"  
-                onClick={handelSignupRequest}   
-              >  
-                <LoginIcon sx={{ mr: 1 }} />  
-                Signup  
-              </Fab>  
-            </Stack>  
-          </Stack>  
-        </Fade>  
-      </Modal>  
-  
-      <Modal  
-        aria-labelledby="transition-modal-title"  
-        aria-describedby="transition-modal-description"  
-        className={classes.modal}  
-        open={loginOpen}  
-        onClose={handleLoginClose}  
-        closeAfterTransition   
-        BackdropComponent={Backdrop}  
-        BackdropProps={{ 
-          timeout: 500, 
-        }}  
-      >  
-        <Fade in={loginOpen}>  
-          <Stack  
-            className={classes.paper}   
-            direction={"row"}   
-            sx={{ width: "700px" }}   
-          >  
-            <ModalImg src={"/img/auth.webp"} alt="camera" />   
-            <Stack   
-              sx={{    
-                marginLeft: "65px",  
-                marginTop: "25px",    
-                alignItems: "center",   
-              }}   
-            >.  
-              <h2>Login Form</h2>    
-              <TextField   
-                id="outlined-basic"   
-                label="username"   
-                variant="outlined"   
-                sx={{ my: "10px" }}  
-                onChange={handleUsername}  
-              />  
-              <TextField  
-                id={"outlined-basic"}  
-                label={"password"}  
-                variant={"outlined"}  
-                type={"password"}  
-                onChange={handlePassword}  
-                onKeyDown={handlePasswordKeyDown}  
-              />  
-              <Fab  
-                sx={{ marginTop: "27px", width: "120px" }}  
-                variant={"extended"}  
-                color={"primary"}  
-                onClick={handelLoginRequest}  
-              >. 
-                <LoginIcon sx={{ mr: 1 }} />  
-                Login  
-              </Fab>  
-            </Stack> 
-          </Stack> 
-        </Fade> 
-      </Modal> 
-    </div> 
-  ); 
-} 
-   
-export interface T {  
-  [key: string]: any;  
-}  
-  
+      const signupInput: MemberInput = { memberNick, memberPhone, memberPassword };
+      const member = new MemberService();
+      const result = await member.signup(signupInput);
+
+      // Saving authenticated member
+      setAuthMember(result);
+      handleSignupClose();
+      resetForm();
+      sweetTopSmallSuccessAlert(`Welcome to AliWatch, ${result.memberNick}!`, 1500);
+    } catch (err) {
+      console.log(err);
+      sweetErrorHandling(err).then();
+    }
+  };
+
+  const handleLoginRequest = async () => {
+    try {
+      const isFulfilled = memberNick !== "" && memberPassword !== "";
+      if (!isFulfilled) throw new Error(Messages.error3);
+
+      const loginInput: LoginInput = { memberNick, memberPassword };
+      const member = new MemberService();
+      const result = await member.login(loginInput);
+
+      // Saving authenticated member
+      setAuthMember(result);
+      handleLoginClose();
+      resetForm();
+      sweetTopSmallSuccessAlert(`Welcome back, ${result.memberNick}!`, 1500);
+    } catch (err) {
+      console.log(err);
+      sweetErrorHandling(err).then();
+    }
+  };
+
+  const handleKeyDown = (e: React.KeyboardEvent) => {
+    if (e.key !== "Enter") return;
+    if (signupOpen) handleSignupRequest().then();
+    else if (loginOpen) handleLoginRequest().then();
+  };
+
+  const renderForm = (mode: "signup" | "login") => (
+    <div className="aw-auth-card">
+      <div className="aw-auth-image" style={{ backgroundImage: "url(/img/aw/about.jpg)" }}>
+        <div className="caption">
+          <span className="aw-eyebrow">AliWatch</span>
+          <div>Watches worth passing on.</div>
+        </div>
+      </div>
+      <div className="aw-auth-form">
+        <h2>{mode === "signup" ? "Create your account" : "Welcome back"}</h2>
+        <p className="sub">
+          {mode === "signup"
+            ? "Order watches, follow your orders and collect points."
+            : "Sign in to see your orders and your basket."}
+        </p>
+
+        <label>Nick</label>
+        <input value={memberNick} onChange={(e) => setMemberNick(e.target.value)} placeholder="Your nick" autoFocus />
+
+        {mode === "signup" && (
+          <>
+            <label>Phone</label>
+            <input value={memberPhone} onChange={(e) => setMemberPhone(e.target.value)} placeholder="+998 90 000 00 00" />
+          </>
+        )}
+
+        <label>Password</label>
+        <input
+          type="password"
+          value={memberPassword}
+          onChange={(e) => setMemberPassword(e.target.value)}
+          onKeyDown={handleKeyDown}
+          placeholder="Password"
+        />
+
+        <button
+          className="aw-btn solid"
+          onClick={mode === "signup" ? handleSignupRequest : handleLoginRequest}
+        >
+          {mode === "signup" ? "Sign up" : "Login"} <span className="aw-arrow">→</span>
+        </button>
+      </div>
+    </div>
+  );
+
+  return (
+    <>
+      <Modal
+        open={signupOpen}
+        onClose={handleSignupClose}
+        closeAfterTransition
+        slots={{ backdrop: Backdrop }}
+        slotProps={{ backdrop: { timeout: 400 } }}
+        className="aw-modal"
+      >
+        <Fade in={signupOpen}>{renderForm("signup")}</Fade>
+      </Modal>
+
+      <Modal
+        open={loginOpen}
+        onClose={handleLoginClose}
+        closeAfterTransition
+        slots={{ backdrop: Backdrop }}
+        slotProps={{ backdrop: { timeout: 400 } }}
+        className="aw-modal"
+      >
+        <Fade in={loginOpen}>{renderForm("login")}</Fade>
+      </Modal>
+    </>
+  );
+}
