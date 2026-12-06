@@ -4,7 +4,6 @@ import { HomePageState } from "../../../lib/types/screen";
 const initialState: HomePageState = {
   popularWatches: [],
   newWatches: [],
-  topUsers: [],
 };
 
 // Reducer: puts the data that comes with an action into the store
@@ -18,13 +17,10 @@ const homePageSlice = createSlice({
     setNewWatches: (state, action) => {
       state.newWatches = action.payload;
     },
-    setTopUsers: (state, action) => {
-      state.topUsers = action.payload;
-    },
   },
 });
 
-export const { setPopularWatches, setNewWatches, setTopUsers } =
+export const { setPopularWatches, setNewWatches } =
   homePageSlice.actions;
 
 const HomePageReducer = homePageSlice.reducer;

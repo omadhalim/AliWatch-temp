@@ -136,58 +136,66 @@
   line-height: 1.45;
 }
 
-/* ===== top collectors ===== */
-.aw-collectors {
+/* ===== icons of style ===== */
+.aw-icons {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
   gap: 18px;
 }
 
-.aw-collector {
-  position: relative;
-  padding: 30px 20px 26px;
-  border: 1px solid rgba(255, 255, 255, 0.12);
+.aw-icon {
+  margin: 0;
+}
+
+.aw-icon .photo {
+  overflow: hidden;
   border-radius: var(--aw-radius);
-  text-align: center;
-}
-
-.aw-collector .rank {
-  position: absolute;
-  top: 14px;
-  left: 16px;
-  color: var(--aw-accent);
-  font-size: 13px;
-  font-weight: 600;
-}
-
-.aw-collector img,
-.aw-collector .initial {
-  width: 96px;
-  height: 96px;
-  margin: 0 auto 14px;
-  border-radius: 50%;
-  object-fit: cover;
-}
-
-.aw-collector .initial {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  border: 1px solid rgba(255, 255, 255, 0.2);
+  aspect-ratio: 3 / 4;
   background: var(--aw-ink-2);
+}
+
+.aw-icon .photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 20%;
+  filter: grayscale(1) contrast(1.05);
+  transition: transform 0.5s ease, filter 0.5s ease;
+}
+
+.aw-icon:hover .photo img {
+  filter: none;
+  transform: scale(1.04);
+}
+
+.aw-icon figcaption {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding-top: 14px;
+}
+
+.aw-icon figcaption b {
   font-family: var(--aw-serif);
-  font-size: 34px;
+  font-size: 24px;
+  font-weight: 600;
+  line-height: 1.15;
 }
 
-.aw-collector .nick {
-  font-size: 17px;
-  font-weight: 500;
-}
-
-.aw-collector .points {
-  margin-top: 4px;
+.aw-icon figcaption span {
   color: var(--aw-muted-light);
   font-size: 13px;
+}
+
+.aw-icon .credit {
+  margin-top: 6px;
+  color: rgba(255, 255, 255, 0.38);
+  font-size: 11px;
+  text-decoration: none;
+}
+
+.aw-icon .credit:hover {
+  color: var(--aw-muted-light);
 }
 
 /* ===== faq ===== */
@@ -267,7 +275,7 @@
   .aw-about-row {
     grid-template-columns: 1fr;
   }
-  .aw-collectors {
+  .aw-icons {
     grid-template-columns: repeat(2, 1fr);
   }
   .aw-cta h2 {

@@ -4,22 +4,19 @@ import { Dispatch } from "@reduxjs/toolkit";
 import PopularWatches from "./PopularWatches";
 import AboutUs from "./AboutUs";
 import NewArrivals from "./NewArrivals";
-import TopCollectors from "./TopCollectors";
+import StyleIcons from "./StyleIcons";
 import FaqSection from "./FaqSection";
 import CtaBanner from "./CtaBanner";
-import { setNewWatches, setPopularWatches, setTopUsers } from "./slice";
+import { setNewWatches, setPopularWatches } from "./slice";
 import { Product } from "../../../lib/types/product";
-import { Member } from "../../../lib/types/member";
 import { CartItem } from "../../../lib/types/search";
 import ProductService from "../../services/ProductService";
-import MemberService from "../../services/MemberService";
 import "../../../css/home.css";
 
 /** REDUX SLICE & SELECTOR **/
 const actionDispatch = (dispatch: Dispatch) => ({
   setPopularWatches: (data: Product[]) => dispatch(setPopularWatches(data)),
   setNewWatches: (data: Product[]) => dispatch(setNewWatches(data)),
-  setTopUsers: (data: Member[]) => dispatch(setTopUsers(data)),
 });
 
 interface HomePageProps {
@@ -27,7 +24,7 @@ interface HomePageProps {
 }
 
 export default function HomePage({ onAdd }: HomePageProps) {
-  const { setPopularWatches, setNewWatches, setTopUsers } = actionDispatch(useDispatch());
+  const { setPopularWatches, setNewWatches } = actionDispatch(useDispatch());
 
   // componentDidMount: load everything the home page shows
   useEffect(() => {
@@ -44,13 +41,6 @@ export default function HomePage({ onAdd }: HomePageProps) {
       .getProducts({ page: 1, limit: 4, order: "createdAt" })
       .then((data) => setNewWatches(data))
       .catch((err) => console.log(err));
-
-    // TOP COLLECTORS = members with the most points
-    const member = new MemberService();
-    member
-      .getTopUsers()
-      .then((data) => setTopUsers(data))
-      .catch((err) => console.log(err));
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
@@ -58,7 +48,7 @@ export default function HomePage({ onAdd }: HomePageProps) {
     <div className="homepage">
       <PopularWatches onAdd={onAdd} />
       <NewArrivals onAdd={onAdd} />
-      <TopCollectors />
+      <StyleIcons />
       <AboutUs />
       <FaqSection />
       <CtaBanner />

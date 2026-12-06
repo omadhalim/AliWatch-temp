@@ -13,8 +13,3 @@ export const retrieveNewWatches = createSelector(
   selectHomePage,
   (HomePage) => HomePage.newWatches
 );
-
-export const retrieveTopUsers = createSelector(
-  selectHomePage,
-  (HomePage) => HomePage.topUsers
-);

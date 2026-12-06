@@ -13,7 +13,6 @@ export interface AppRootState {
 export interface HomePageState {
   popularWatches: Product[];
   newWatches: Product[];
-  topUsers: Member[];
 }
 
 // PRODUCTS PAGE

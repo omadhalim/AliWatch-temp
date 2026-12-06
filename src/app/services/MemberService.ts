@@ -14,16 +14,6 @@ class MemberService {
     this.path = serverApi;
   }
 
-  public async getTopUsers(): Promise<Member[]> {
-    try {
-      const result = await axios.get(`${this.path}/member/top-users`);
-      return result.data;
-    } catch (err) {
-      console.log("Error, getTopUsers:", err);
-      throw err;
-    }
-  }
-
   /** Fresh data of the signed-in member (points change after payments) */
   public async getMemberDetail(): Promise<Member> {
     try {
