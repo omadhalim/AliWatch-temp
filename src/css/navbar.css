@@ -166,12 +166,14 @@
 }
 
 /* ===== home navbar = hero ===== */
+/* Layers: movement photo → dark tint → watch photo → text shade → content */
 .home-navbar {
   position: relative;
   min-height: 720px;
+  overflow: hidden;
   background-color: var(--aw-black);
-  background-position: right -40px center;
-  background-size: auto 112%;
+  background-position: center;
+  background-size: cover;
   background-repeat: no-repeat;
   color: var(--aw-white);
 }
@@ -180,7 +182,28 @@
   content: "";
   position: absolute;
   inset: 0;
-  background: linear-gradient(90deg, rgba(8, 8, 8, 0.96) 0%, rgba(8, 8, 8, 0.82) 38%, rgba(8, 8, 8, 0.25) 75%, rgba(8, 8, 8, 0.4) 100%),
+  background: radial-gradient(ellipse 60% 80% at 72% 50%, rgba(8, 8, 8, 0.48) 0%, rgba(8, 8, 8, 0.74) 100%);
+}
+
+.aw-hero-watch {
+  position: absolute;
+  top: -2%;
+  left: 73%;
+  height: 104%;
+  aspect-ratio: 3 / 2;
+  transform: translateX(-50%);
+  background-position: center;
+  background-size: cover;
+  /* The photo's black edges fade into the movement behind */
+  -webkit-mask-image: radial-gradient(ellipse 50% 50% at 50% 50%, #000 52%, transparent 100%);
+  mask-image: radial-gradient(ellipse 50% 50% at 50% 50%, #000 52%, transparent 100%);
+}
+
+.home-navbar::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, rgba(8, 8, 8, 0.9) 0%, rgba(8, 8, 8, 0.6) 38%, rgba(8, 8, 8, 0) 70%),
     linear-gradient(0deg, rgba(8, 8, 8, 0.9) 0%, rgba(8, 8, 8, 0) 32%);
 }
 
@@ -412,6 +435,10 @@
   }
   .home-navbar {
     min-height: 600px;
+  }
+  .aw-hero-watch {
+    left: 50%;
+    opacity: 0.35;
   }
   .aw-hero {
     padding: 70px 0 60px;

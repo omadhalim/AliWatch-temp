@@ -23,7 +23,9 @@ export default function HomeNavbar(props: NavbarProps) {
   const history = useHistory();
 
   return (
-    <header className="home-navbar" style={{ backgroundImage: "url(/img/aw/hero.jpg)" }}>
+    <header className="home-navbar" style={{ backgroundImage: "url(/img/aw/hero-bg.jpg)" }}>
+      {/* The watch sits in a soft spotlight over the dark movement photo */}
+      <div className="aw-hero-watch" style={{ backgroundImage: "url(/img/aw/hero.jpg)" }} />
       <div className="aw-container">
         <TopBar {...props} />
 
