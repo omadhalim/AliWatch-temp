@@ -1,27 +1,19 @@
 import { createSelector } from "reselect";
-import OrdersPage from ".";
-import {  AppRootState } from "../../../lib/types/screen";
+import { AppRootState } from "../../../lib/types/screen";
 
 const selectOrdersPage = (state: AppRootState) => state.ordersPage;
 
-
-//retrive => malumotni qabul qilish 
-export const retrivePausedOrders = createSelector( 
-    selectOrdersPage, 
-    (OrdersPage) =>  OrdersPage.pausedOrders 
-    //retrivePopularDishes comandasi homepageni ichidagi  popularDishes qaytarib berayabdi
+export const retrievePausedOrders = createSelector(
+  selectOrdersPage,
+  (OrdersPage) => OrdersPage.pausedOrders
 );
-//selectHomePage orqali HomePage reduceri ichidagi ma’lumotlarni oladi. 
-//Olingan obyekt ichidan popularDishes qismni ajratib qaytaradi. 
-//retrivePopularDishes → HomePage ichidagi popularDishes ni qaytaradi. 
 
-export const retrivePocessOrders = createSelector( 
-    selectOrdersPage, 
-    (OrdersPage) =>  OrdersPage.processOrders 
-);//stateni qolga olib  ichidan homepageni ajratib oldi  
-export const retriveFinishedOrders = createSelector( //select 
-    selectOrdersPage,
-    (OrdersPage) =>  OrdersPage.finishedOrders     // reselect
+export const retrieveProcessOrders = createSelector(
+  selectOrdersPage,
+  (OrdersPage) => OrdersPage.processOrders
 );
-//stateni yorib homepageni qolga olib  
-//homepgeni yorib  ichidagi new dishesni orqaga qaytarayabdi     import { createSelector } from "reselect";
+
+export const retrieveFinishedOrders = createSelector(
+  selectOrdersPage,
+  (OrdersPage) => OrdersPage.finishedOrders
+);

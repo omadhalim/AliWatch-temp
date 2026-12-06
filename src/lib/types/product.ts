@@ -1,18 +1,24 @@
 import {
+  ProductBrand,
   ProductCollection,
-  ProductSize,
+  ProductMaterial,
+  ProductMovement,
   ProductStatus,
 } from "../enums/product.enum";
 
 export interface Product {
   _id: string;
   productStatus: ProductStatus;
-  productCollection: ProductCollection; 
+  productCollection: ProductCollection;
+  productBrand: ProductBrand;
   productName: string;
   productPrice: number;
+  productOldPrice?: number;
   productLeftCount: number;
-  productSize: ProductSize;
-  productVolume: number;
+  productCaseSize: number;
+  productMaterial: ProductMaterial;
+  productMovement: ProductMovement;
+  productWaterResistance: number;
   productDesc?: string;
   productImages: string[];
   productViews: number;
@@ -25,5 +31,6 @@ export interface ProductInquiry {
   page: number;
   limit: number;
   productCollection?: ProductCollection;
+  productBrand?: ProductBrand;
   search?: string;
 }

@@ -15,7 +15,7 @@ export interface Member {
   updatedAt: Date;
 }
 
-export interface MemberInput { 
+export interface MemberInput {
   memberType?: MemberType;
   memberStatus?: MemberStatus;
   memberNick: string;
@@ -31,11 +31,12 @@ export interface LoginInput {
   memberNick: string;
   memberPassword: string;
 }
+
 export interface MemberUpdateInput {
   memberNick?: string;
   memberPhone?: string;
-  memberPassword?: string;
   memberAddress?: string;
   memberDesc?: string;
-  memberImage?: string;
+  /** A newly chosen picture (File) — the saved path is never sent back */
+  memberImage?: File | string;
 }

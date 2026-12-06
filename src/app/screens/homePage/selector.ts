@@ -1,26 +1,20 @@
 import { createSelector } from "reselect";
-import {  AppRootState } from "../../../lib/types/screen"; 
+import { AppRootState } from "../../../lib/types/screen";
 
 const selectHomePage = (state: AppRootState) => state.homePage;
 
-
-// retrive => malumotni qabul qilish 
-export const retrivePopularDishes = createSelector(
-    selectHomePage,
-    (HomePage) =>  HomePage.popularDishes
-    // retrivePopularDishes comandasi homepageni ichidagi  popularDishes qaytarib berayabdi
+// retrieve = read one piece of the homePage state
+export const retrievePopularWatches = createSelector(
+  selectHomePage,
+  (HomePage) => HomePage.popularWatches
 );
-// selectHomePage orqali HomePage reduceri ichidagi ma’lumotlarni oladi.
-// Olingan obyekt ichidan popularDishes qismni ajratib qaytaradi.
-// retrivePopularDishes → HomePage ichidagi popularDishes ni qaytaradi. 
 
-export const retriveNewDishes = createSelector( 
-    selectHomePage,
-    (HomePage) =>  HomePage.newDishes
-); // stateni qolga olib  ichidan homepageni ajratib oldi  
-export const retriveTopUsers = createSelector(//select 
-    selectHomePage,
-    (HomePage) =>  HomePage.topUsers//reselect 
+export const retrieveNewWatches = createSelector(
+  selectHomePage,
+  (HomePage) => HomePage.newWatches
 );
-// stateni yorib homepageni qolga olib 
-// homepgeni yorib  ichidagi new dishesni orqaga qaytarayabdi     import { createSelector } from "reselect";
+
+export const retrieveTopUsers = createSelector(
+  selectHomePage,
+  (HomePage) => HomePage.topUsers
+);

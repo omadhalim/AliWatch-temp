@@ -16,69 +16,71 @@ class MemberService {
 
   public async getTopUsers(): Promise<Member[]> {
     try {
-      const url = this.path + "/member/top-users";
-      const result = await axios.get(url);
-      console.log("gettopUsers", result);
+      const result = await axios.get(`${this.path}/member/top-users`);
       return result.data;
     } catch (err) {
-      console.log("error, getTopUsers:", err);
+      console.log("Error, getTopUsers:", err);
       throw err;
     }
   }
 
-  public async getRestaurant(): Promise<Member> {
+  /** Fresh data of the signed-in member (points change after payments) */
+  public async getMemberDetail(): Promise<Member> {
     try {
-      const url = this.path + "/member/restaurant";
-      const result = await axios.get(url);
-      console.log("getRestaurant", result);
+      const result = await axios.get(`${this.path}/member/detail`, { withCredentials: true });
+      const member: Member = result.data;
+      localStorage.setItem("memberData", JSON.stringify(member));
+      return member;
+    } catch (err) {
+      console.log("Error, getMemberDetail:", err);
+      throw err;
+    }
+  }
 
-      const restaurant: Member = result.data;
+  /** The store's own profile (address, phone, description) */
+  public async getAdmin(): Promise<Member> {
+    try {
+      const result = await axios.get(`${this.path}/member/admin`);
       return result.data;
     } catch (err) {
-      console.log("error, getRestaurant:", err);
+      console.log("Error, getAdmin:", err);
       throw err;
     }
   }
 
   public async signup(input: MemberInput): Promise<Member> {
     try {
-      const url = this.path + "/member/signup";
+      const url = `${this.path}/member/signup`;
       const result = await axios.post(url, input, { withCredentials: true });
-      console.log("signup:", result);
       const member: Member = result.data.member;
-      console.log("signup:", member);
       localStorage.setItem("memberData", JSON.stringify(member));
       return member;
     } catch (err) {
-      console.log("error, signup:", err);
+      console.log("Error, signup:", err);
       throw err;
     }
   }
 
   public async login(input: LoginInput): Promise<Member> {
     try {
-      const url = this.path + "/member/login";
+      const url = `${this.path}/member/login`;
       const result = await axios.post(url, input, { withCredentials: true });
-      console.log("login:", result);
       const member: Member = result.data.member;
-      console.log("login:", member);
       localStorage.setItem("memberData", JSON.stringify(member));
       return member;
     } catch (err) {
-      console.log("error, login:", err);
+      console.log("Error, login:", err);
       throw err;
     }
   }
 
   public async logout(): Promise<void> {
     try {
-      const url = this.path + "/member/logout";
-      const result = await axios.post(url, {}, { withCredentials: true });
-      console.log("logout:", result);
-
+      const url = `${this.path}/member/logout`;
+      await axios.post(url, {}, { withCredentials: true });
       localStorage.removeItem("memberData");
     } catch (err) {
-      console.log("error, logout:", err);
+      console.log("Error, logout:", err);
       throw err;
     }
   }
@@ -90,25 +92,24 @@ class MemberService {
       formData.append("memberPhone", input.memberPhone || "");
       formData.append("memberAddress", input.memberAddress || "");
       formData.append("memberDesc", input.memberDesc || "");
-      formData.append("memberImage", input.memberImage || "");
+      // Only a newly chosen file is uploaded
+      if (input.memberImage instanceof File)
+        formData.append("memberImage", input.memberImage);
 
-      const result = await axios(`${serverApi}/member/update`, {
+      const result = await axios(`${this.path}/member/update`, {
         method: "POST",
         data: formData,
         withCredentials: true,
-        headers: {
-          "Content-Type": "multipart/form-data",
-        },
+        headers: { "Content-Type": "multipart/form-data" },
       });
 
-      console.log("updateMember", result);
       const member: Member = result.data;
       localStorage.setItem("memberData", JSON.stringify(member));
       return member;
     } catch (err) {
-      console.log("error, updateMember:", err);
+      console.log("Error, updateMember:", err);
       throw err;
-    } 
+    }
   }
 }
 

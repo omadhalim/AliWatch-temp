@@ -3,22 +3,23 @@ import { Product } from "./product";
 
 export interface OrderItemInput {
   itemQuantity: number;
+  /** Sent for display only — the server always uses the database price */
   itemPrice: number;
   productId: string;
   orderId?: string;
 }
 
 export interface OrderItem {
-  productData: any;
   _id: string;
-  itemQuantity: number; 
+  itemQuantity: number;
   itemPrice: number;
-  orderId: string; 
-  productId: string; 
+  orderId: string;
+  productId: string;
   createdAt: Date;
-  updatedAt: Date; 
+  updatedAt: Date;
 }
-export interface OrderInquiry { 
+
+export interface OrderInquiry {
   page: number;
   limit: number;
   orderStatus: OrderStatus;
@@ -32,7 +33,7 @@ export interface Order {
   memberId: string;
   createdAt: Date;
   updatedAt: Date;
-  /** from Aggregation**/
+  /** from Aggregation **/
   orderItems: OrderItem[];
   productData: Product[];
 }
