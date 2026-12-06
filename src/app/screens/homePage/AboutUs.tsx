@@ -1,8 +1,18 @@
-import React from "react";
+import React, { useState } from "react";
 import { useHistory } from "react-router-dom";
 
+/** How buying works — shown inside About Us */
+const STEPS = [
+  { title: "See what's trending", text: "Start with the watches other collectors look at most." },
+  { title: "Compare & shortlist", text: "Filter by brand, category and price." },
+  { title: "Choose your watch", text: "Check size, material and movement on the watch page." },
+  { title: "Own timeless quality", text: "Order, pay and receive it insured — free over $10,000." },
+];
+
+/** About Us: who we are, how to buy, and our watchmaker at work */
 export default function AboutUs() {
   const history = useHistory();
+  const [active, setActive] = useState<number>(0);
 
   return (
     <section className="aw-section aw-about">
@@ -19,10 +29,26 @@ export default function AboutUs() {
 
         <div className="aw-about-row">
           <div className="aw-about-photo">
-            <img loading="lazy" src="/img/aw/about.jpg" alt="A gentleman wearing his watch" />
+            <img loading="lazy" src="/img/aw/watchmaker.jpg" alt="Our watchmaker at his bench" />
           </div>
+
           <div className="aw-about-text">
-            <h3>Discover Premium Timepieces Crafted for Modern Gentlemen</h3>
+            <h3>Find Your Perfect Watch in Minutes</h3>
+
+            <ol className="aw-about-steps">
+              {STEPS.map((step, i) => (
+                <li
+                  key={step.title}
+                  className={i === active ? "active" : ""}
+                  onMouseEnter={() => setActive(i)}
+                >
+                  <span className="no">{String(i + 1).padStart(2, "0")}</span>
+                  <b>{step.title}</b>
+                  <span className="txt">{step.text}</span>
+                </li>
+              ))}
+            </ol>
+
             <div className="aw-stats">
               <div>
                 <b>26+</b>
@@ -37,6 +63,7 @@ export default function AboutUs() {
                 <span>authenticity checked</span>
               </div>
             </div>
+
             <p>
               Every watch is inspected by our watchmaker, shipped insured and
               covered by a free first-year check-up.

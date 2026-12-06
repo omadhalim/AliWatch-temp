@@ -4,7 +4,6 @@ import { Dispatch } from "@reduxjs/toolkit";
 import PopularWatches from "./PopularWatches";
 import AboutUs from "./AboutUs";
 import NewArrivals from "./NewArrivals";
-import HowItWorks from "./HowItWorks";
 import TopCollectors from "./TopCollectors";
 import FaqSection from "./FaqSection";
 import CtaBanner from "./CtaBanner";
@@ -58,9 +57,8 @@ export default function HomePage({ onAdd }: HomePageProps) {
   return (
     <div className="homepage">
       <PopularWatches onAdd={onAdd} />
-      <TopCollectors />
       <NewArrivals onAdd={onAdd} />
-      <HowItWorks />
+      <TopCollectors />
       <AboutUs />
       <FaqSection />
       <CtaBanner />
