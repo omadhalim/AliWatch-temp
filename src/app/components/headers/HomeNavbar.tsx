@@ -2,21 +2,8 @@ import React from "react";
 import { useHistory } from "react-router-dom";
 import TopBar, { NavbarProps } from "./TopBar";
 import { useGlobals } from "../../hooks/useGlobal";
-import { ProductBrand } from "../../../lib/enums/product.enum";
-import { humanize } from "../../../lib/config";
 
-const STRIP_BRANDS = [
-  ProductBrand.ROLEX,
-  ProductBrand.OMEGA,
-  ProductBrand.PATEK_PHILIPPE,
-  ProductBrand.AUDEMARS_PIGUET,
-  ProductBrand.CARTIER,
-  ProductBrand.TUDOR,
-  ProductBrand.IWC,
-  ProductBrand.BREITLING,
-];
-
-/** Home page header: top bar + full-width hero + brand strip */
+/** Home page header: top bar + full-width hero */
 export default function HomeNavbar(props: NavbarProps) {
   const { setSignupOpen } = props;
   const { authMember } = useGlobals();
@@ -45,17 +32,6 @@ export default function HomeNavbar(props: NavbarProps) {
                 Join AliWatch <span className="aw-arrow">+</span>
               </button>
             )}
-          </div>
-        </div>
-
-        <div className="aw-brand-strip">
-          <div className="caption">The houses our collectors trust</div>
-          <div className="brands">
-            {STRIP_BRANDS.map((brand) => (
-              <button key={brand} onClick={() => history.push(`/products?brand=${brand}`)}>
-                {humanize(brand)}
-              </button>
-            ))}
           </div>
         </div>
       </div>

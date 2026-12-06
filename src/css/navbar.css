@@ -187,16 +187,16 @@
 
 .aw-hero-watch {
   position: absolute;
-  top: -2%;
-  left: 73%;
-  height: 104%;
+  top: 4%;
+  left: 81%;
+  height: 92%;
   aspect-ratio: 3 / 2;
   transform: translateX(-50%);
   background-position: center;
   background-size: cover;
-  /* The photo's black edges fade into the movement behind */
-  -webkit-mask-image: radial-gradient(ellipse 50% 50% at 50% 50%, #000 52%, transparent 100%);
-  mask-image: radial-gradient(ellipse 50% 50% at 50% 50%, #000 52%, transparent 100%);
+  /* The photo's black edges fade into the movement behind (the case sits left of centre) */
+  -webkit-mask-image: radial-gradient(ellipse 56% 58% at 44% 46%, #000 55%, transparent 100%);
+  mask-image: radial-gradient(ellipse 56% 58% at 44% 46%, #000 55%, transparent 100%);
 }
 
 .home-navbar::after {
@@ -214,7 +214,7 @@
 
 .aw-hero {
   max-width: 620px;
-  padding: 120px 0 90px;
+  padding: 150px 0 160px;
 }
 
 .aw-hero h1 {
@@ -235,42 +235,6 @@
 .aw-hero .buttons {
   display: flex;
   gap: 12px;
-}
-
-.aw-brand-strip {
-  padding: 0 0 40px;
-  text-align: center;
-}
-
-.aw-brand-strip .caption {
-  margin-bottom: 22px;
-  color: rgba(255, 255, 255, 0.75);
-  font-size: 13px;
-}
-
-.aw-brand-strip .brands {
-  display: flex;
-  flex-wrap: nowrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 20px 32px;
-}
-
-.aw-brand-strip button {
-  border: none;
-  background: none;
-  color: rgba(255, 255, 255, 0.86);
-  font-family: var(--aw-serif);
-  font-size: 19px;
-  font-weight: 600;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  cursor: pointer;
-  transition: color 0.15s;
-}
-
-.aw-brand-strip button:hover {
-  color: var(--aw-accent);
 }
 
 /* ===== other pages navbar ===== */
@@ -445,9 +409,5 @@
   }
   .aw-hero h1 {
     font-size: 40px;
-  }
-  .aw-brand-strip .brands {
-    flex-wrap: wrap;
-    justify-content: center;
   }
 }
