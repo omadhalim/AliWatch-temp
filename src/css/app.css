@@ -107,3 +107,8 @@
     display: none;
   }
 }
+
+/* Empty space while a page is downloaded (keeps the footer down) */
+.aw-page-loading {
+  min-height: 70vh;
+}

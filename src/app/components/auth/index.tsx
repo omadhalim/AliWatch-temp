@@ -1,5 +1,7 @@
 import React, { useState } from "react";
-import { Modal, Fade, Backdrop } from "@mui/material";
+import Modal from "@mui/material/Modal";
+import Fade from "@mui/material/Fade";
+import Backdrop from "@mui/material/Backdrop";
 import { Messages } from "../../../lib/config";
 import { LoginInput, MemberInput } from "../../../lib/types/member";
 import MemberService from "../../services/MemberService";

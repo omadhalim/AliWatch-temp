@@ -37,7 +37,7 @@ export default function WatchCard({ watch, index, badge, onAdd }: WatchCardProps
   return (
     <article className="aw-watch-card" onClick={() => history.push(`/products/${watch._id}`)}>
       <div className="photo">
-        <img src={imageUrl(watch.productImages[0])} alt={watch.productName} loading="lazy" />
+        <img src={imageUrl(watch.productImages[0])} alt={watch.productName} loading="lazy" decoding="async" />
         {(badge || hasDiscount || soldOut) && (
           <span className={`badge${soldOut ? " sold" : ""}`}>
             {soldOut ? "Sold out" : badge ?? "Sale"}

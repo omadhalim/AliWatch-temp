@@ -23,7 +23,7 @@ export default function TopCollectors() {
             <div className="aw-collector" key={member._id}>
               <div className="rank">#{i + 1}</div>
               {member.memberImage ? (
-                <img src={imageUrl(member.memberImage)} alt={member.memberNick} />
+                <img loading="lazy" src={imageUrl(member.memberImage)} alt={member.memberNick} />
               ) : (
                 <div className="initial">{member.memberNick.charAt(0).toUpperCase()}</div>
               )}

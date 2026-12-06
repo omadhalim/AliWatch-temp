@@ -1,7 +1,10 @@
 import React from "react";
 import { NavLink } from "react-router-dom";
-import { ListItemIcon, Menu, MenuItem } from "@mui/material";
-import { Logout, PersonOutline } from "@mui/icons-material";
+import ListItemIcon from "@mui/material/ListItemIcon";
+import Menu from "@mui/material/Menu";
+import MenuItem from "@mui/material/MenuItem";
+import Logout from "@mui/icons-material/Logout";
+import PersonOutline from "@mui/icons-material/PersonOutline";
 import AliWatchLogo from "../brand/AliWatchLogo";
 import Basket from "./Basket";
 import { CartItem } from "../../../lib/types/search";

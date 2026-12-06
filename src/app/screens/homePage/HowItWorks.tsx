@@ -36,7 +36,7 @@ export default function HowItWorks() {
             ))}
           </ol>
           <div className="aw-steps-photo">
-            <img src="/img/aw/craft-2.jpg" alt="Inspecting a watch" />
+            <img loading="lazy" src="/img/aw/craft-2.jpg" alt="Inspecting a watch" />
           </div>
         </div>
       </div>

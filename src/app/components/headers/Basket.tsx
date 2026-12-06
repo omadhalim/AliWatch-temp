@@ -1,5 +1,5 @@
 import React from "react";
-import { Menu } from "@mui/material";
+import Menu from "@mui/material/Menu";
 import ShoppingBagOutlinedIcon from "@mui/icons-material/ShoppingBagOutlined";
 import CloseIcon from "@mui/icons-material/Close";
 import { useHistory } from "react-router-dom";

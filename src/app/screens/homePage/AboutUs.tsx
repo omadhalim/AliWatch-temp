@@ -19,7 +19,7 @@ export default function AboutUs() {
 
         <div className="aw-about-row">
           <div className="aw-about-photo">
-            <img src="/img/aw/about.jpg" alt="A gentleman wearing his watch" />
+            <img loading="lazy" src="/img/aw/about.jpg" alt="A gentleman wearing his watch" />
           </div>
           <div className="aw-about-text">
             <h3>Discover Premium Timepieces Crafted for Modern Gentlemen</h3>

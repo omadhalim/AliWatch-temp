@@ -22,7 +22,7 @@ export default function OrderCard({ order, children }: OrderCardProps) {
         const product = order.productData.find((p) => p._id === item.productId);
         return (
           <div className="aw-order-item" key={item._id}>
-            <img src={imageUrl(product?.productImages[0])} alt={product?.productName} />
+            <img loading="lazy" src={imageUrl(product?.productImages[0])} alt={product?.productName} />
             <div>
               <div className="brand">{humanize(product?.productBrand)}</div>
               <div className="name">{product?.productName ?? "Watch"}</div>
