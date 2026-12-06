@@ -85,13 +85,13 @@ export default function TopBar(props: NavbarProps) {
             </button>
           </>
         ) : (
-          <img
-            className="aw-avatar"
-            src={authMember.memberImage ? imageUrl(authMember.memberImage) : "/icons/default-user.svg"}
-            alt={authMember.memberNick}
-            aria-haspopup="true"
-            onClick={handleLogoutClick}
-          />
+          <button className="aw-avatar-btn" aria-haspopup="true" onClick={handleLogoutClick}>
+            <img
+              className="aw-avatar"
+              src={authMember.memberImage ? imageUrl(authMember.memberImage) : "/icons/default-user.svg"}
+              alt={authMember.memberNick}
+            />
+          </button>
         )}
       </div>
 

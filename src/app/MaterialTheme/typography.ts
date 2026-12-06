@@ -1,4 +1,4 @@
-export default {
+const typography = {
   fontFamily: '"Inter Tight", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif',
   h1: {
     fontWeight: 500,
@@ -34,3 +34,5 @@ export default {
     fontWeight: 500,
   },
 };
+
+export default typography;
