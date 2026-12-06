@@ -1,157 +1,55 @@
 import React from "react";
-import { Box, Stack } from "@mui/material";
-import Button from "@mui/material/Button";
-import moment from "moment";
-import {  TabPanel } from "@mui/lab";
 import { useSelector } from "react-redux";
 import { createSelector } from "reselect";
-import { retrivePocessOrders } from "./selector";// ✅ TO‘G‘RI
-import { Order, OrderItem, OrderUpdateInput } from "../../../lib/types/order";
-import { Product } from "../../../lib/types/product";
-import { Messages, serverApi } from "../../../lib/config";
-import { useGlobals } from "../../hooks/useGlobal";
-import { T } from "../../components/auth";
+import { retrieveProcessOrders } from "./selector";
+import OrderCard from "./OrderCard";
 import { OrderStatus } from "../../../lib/enums/order.enum";
-import { sweetErrorHandling } from "../../../lib/sweetAlert";
+import { Messages } from "../../../lib/config";
+import { sweetErrorHandling, sweetTopSmallSuccessAlert } from "../../../lib/sweetAlert";
+import { useGlobals } from "../../hooks/useGlobal";
 import OrderService from "../../services/OrderService";
 
 /** REDUX SLICE & SELECTOR **/
-const processOrdersRetriever = createSelector(
-  retrivePocessOrders,
-  (processOrders) => ({ processOrders })
-);
+const processOrdersRetriever = createSelector(retrieveProcessOrders, (processOrders) => ({
+  processOrders,
+}));
+
 interface ProcessOrdersProps {
   setValue: (input: string) => void;
 }
 
+export default function ProcessOrders({ setValue }: ProcessOrdersProps) {
+  const { authMember, setOrderBuilder } = useGlobals();
+  const { processOrders } = useSelector(processOrdersRetriever);
 
-export default function ProcessOrders(props: ProcessOrdersProps) {
-    const { setValue } = props;
-      const { authMember, setOrderBuilder } = useGlobals();
-   const { processOrders } = useSelector(processOrdersRetriever);
-/**  HANDELERS **/
+  /** HANDLERS **/
+  const finishOrderHandler = async (orderId: string) => {
+    try {
+      if (!authMember) throw new Error(Messages.error2);
+      if (!window.confirm("Have you received your watch?")) return;
 
+      await new OrderService().updateOrder({ orderId, orderStatus: OrderStatus.FINISH });
+      await sweetTopSmallSuccessAlert("Enjoy your new watch!", 1200);
+      setValue("3"); // PROCESS => FINISH tab
+      setOrderBuilder(new Date());
+    } catch (err) {
+      console.log(err);
+      sweetErrorHandling(err).then();
+    }
+  };
 
-
-  const finishOrderHandler = async (e: T) => {
-   try {
-   
- if (!authMember) throw new Error(Messages.error2);
- //PAYMENT PROCESS
-
-const orderId  = e.target.value
- const input: OrderUpdateInput = {
-  orderId: orderId,
-  orderStatus: OrderStatus.FINISH,
- }
-
- const confirmation  = window.confirm("Have you recived your order ?");
- if (confirmation) {
-  const order = new OrderService();
-  await order.updateOrder(input);
-  ///PAUSED => PROCCES OPRDERS
-  setValue("3");
-  //ORDER REBUILD  
-  setOrderBuilder(new Date());
-}
-   } catch (err) {
-    console.log(err);
-    sweetErrorHandling(err).then();
-   }
-  }
-
+  if (!processOrders.length) return <div className="aw-empty">No orders are being prepared right now.</div>;
 
   return (
-    <TabPanel value={"2"}>
-      <Stack>
-
-      {processOrders?.map((order: Order) => {
-          return (
-            <Box key={order._id} className={"order-main-box"}>
-              <Box className={"order-box-scroll"}>
-
-              {order.orderItems?.map((item: OrderItem) => {
-                  const product = order.productData.find(
-                    (ele: Product) => ele._id === item.productId
-                  );
-                  if (!product) return null;
-                  const imagePath = `${serverApi}/${product.productImages[0]}`;
-                  return (
-                    <Box key={item._id}  className={"orders-name-price"}>
-                      <img
-                        src={ imagePath }
-                        className={"order-dish-img"}
-                      />
-
-                      <p className={"title-dish"}>{product.productName}</p>
-
-                      <Box className={"price-box"}>
-                        <p>${item.itemPrice}</p>
-                        <img src={"/icons/close.svg"} />
-                         <p>{item.itemQuantity}</p>
-                        <img
-                          src={"/icons/pause.svg"}
-                          style={{ marginLeft: "15px" }}
-                        />
-                          ${item.itemPrice * item.itemQuantity}
-                      </Box>
-                    </Box>
-                  );
-                })}
-              </Box>
-
-              <Box className={"total-price-box"}>
-                <Box className={"box-total"}>
-                  <p>Product price</p>
-                  <p>${order.orderTotal - order.orderDelivery}</p>
-
-                  <img
-                    src={"/icons/plus.svg"}
-                    style={{ marginLeft: "20px" }}
-                  />
-
-                  <p>delivery cost</p>
-                  <p>${order.orderDelivery}</p>
-
-                  <img
-                    src={"/icons/pause.svg"}
-                    style={{ marginLeft: "20px" }}
-                  />
-
-                  <p>Total</p>
-                   <p>${order.orderTotal}</p>
-                </Box>
-
-                <p className={"data-compl"}>
-                  {moment().format("YY-MM-DD HH:mm")}
-                </p>
-
-                <Button value={order._id}
-                variant="contained" 
-                className={"verify-button"}
-                onClick={finishOrderHandler}
-                >
-                  Verify to Fulfil
-                </Button>
-              </Box>
-            </Box>
-          );
-        })}
-
-        {(!processOrders || (processOrders.length === 0) && (
-          <Box
-            display={"flex"}
-            flexDirection={"row"}
-            justifyContent={"center"}
-          >
-            <img
-              src={"/icons/noimage-list.svg"}
-              style={{ width: 300, height: 300 }}
-            />
-          </Box>
-        ))}
-
-      </Stack>
-    </TabPanel>
+    <div className="aw-orders-list">
+      {processOrders.map((order) => (
+        <OrderCard order={order} key={order._id}>
+          <span className="aw-status">Paid · preparing insured delivery</span>
+          <button className="aw-btn small solid" onClick={() => finishOrderHandler(order._id)}>
+            I received it <span className="aw-arrow">✓</span>
+          </button>
+        </OrderCard>
+      ))}
+    </div>
   );
 }
